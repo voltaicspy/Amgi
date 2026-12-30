@@ -950,7 +950,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .none(let m) = current {v = m}
+          if case .none(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -963,7 +963,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .mediaSync(let m) = current {v = m}
+          if case .mediaSync(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -984,7 +984,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .fullSync(let m) = current {v = m}
+          if case .fullSync(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -997,7 +997,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .normalSync(let m) = current {v = m}
+          if case .normalSync(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1010,7 +1010,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .databaseCheck(let m) = current {v = m}
+          if case .databaseCheck(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1039,7 +1039,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .computeParams(let m) = current {v = m}
+          if case .computeParams(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1052,7 +1052,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .computeRetention(let m) = current {v = m}
+          if case .computeRetention(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1065,7 +1065,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .computeMemory(let m) = current {v = m}
+          if case .computeMemory(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1078,7 +1078,7 @@ nonisolated extension Anki_Collection_Progress: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .downloadUpdate(let m) = current {v = m}
+          if case .downloadUpdate(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

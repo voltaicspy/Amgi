@@ -428,7 +428,7 @@ nonisolated extension Anki_ImageOcclusion_GetImageOcclusionNoteResponse: SwiftPr
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .note(let m) = current {v = m}
+          if case .note(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

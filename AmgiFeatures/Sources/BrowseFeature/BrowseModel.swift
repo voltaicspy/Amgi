@@ -46,6 +46,8 @@ final class BrowseModel {
     private(set) var searchFailed = false
     var hasMorePages = true
     var allTags: [String] = []
+    /// Bumped after a batch action so row menus reload their state.
+    private(set) var menuRevision = 0
     var activeTag: String?
     var sortOrder: BrowseSortOrder = .dateDesc {
         didSet { resort() }
@@ -235,6 +237,15 @@ final class BrowseModel {
         await runBatch("suspend", over: cardIDs) { try await self.cardClient.suspend($0) }
     }
 
+    func unsuspendSelected(_ noteIDs: Set<NoteID>) async {
+        var cardIDs: [CardID] = []
+        for id in await collectCardIDs(for: noteIDs) {
+            // Only suspended cards: restoring would also unbury buried ones.
+            if (try? await cardClient.isSuspended(id)) ?? true { cardIDs.append(id) }
+        }
+        await runBatch("unsuspend", over: cardIDs) { try await self.cardClient.unsuspend($0) }
+    }
+
     func flagSelected(_ noteIDs: Set<NoteID>, value: UInt32) async {
         let cardIDs = await collectCardIDs(for: noteIDs)
         await runBatch("flag", over: cardIDs) { try await self.cardClient.flag($0, value) }
@@ -271,6 +282,7 @@ final class BrowseModel {
                 : "\(failures) of \(ids.count) items couldn't be \(verb)d: \(firstError ?? "unknown error")"
         }
         await performSearch()
+        menuRevision += 1
     }
 
     // MARK: - Query

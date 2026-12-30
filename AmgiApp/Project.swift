@@ -42,6 +42,7 @@ let project = Project(
                 .target(name: "AmgiWidget"),
             ],
             settings: .settings(base: cxxSettings.merging([
+"OTHER_LDFLAGS": "$(inherited) -Wl,-force_load,$(BUILT_PRODUCTS_DIR)/AnkiClients.framework/AnkiClients",
                 "ASSETCATALOG_COMPILER_APPICON_NAME": "Dojang",
                 "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphone*]": "Handwritten DeepTeal Midnight Celadon Persimmon",
             ]) { _, value in value })

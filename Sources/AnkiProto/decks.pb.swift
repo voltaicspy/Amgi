@@ -726,7 +726,7 @@ nonisolated extension Anki_Decks_Deck: SwiftProtobuf.Message, SwiftProtobuf._Mes
           var hadOneofValue = false
           if let current = _storage._kind {
             hadOneofValue = true
-            if case .normal(let m) = current {v = m}
+            if case .normal(let m) = current {v = m; _storage._kind = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -739,7 +739,7 @@ nonisolated extension Anki_Decks_Deck: SwiftProtobuf.Message, SwiftProtobuf._Mes
           var hadOneofValue = false
           if let current = _storage._kind {
             hadOneofValue = true
-            if case .filtered(let m) = current {v = m}
+            if case .filtered(let m) = current {v = m; _storage._kind = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -1107,7 +1107,7 @@ nonisolated extension Anki_Decks_Deck.KindContainer: SwiftProtobuf.Message, Swif
         var hadOneofValue = false
         if let current = self.kind {
           hadOneofValue = true
-          if case .normal(let m) = current {v = m}
+          if case .normal(let m) = current {v = m; self.kind = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1120,7 +1120,7 @@ nonisolated extension Anki_Decks_Deck.KindContainer: SwiftProtobuf.Message, Swif
         var hadOneofValue = false
         if let current = self.kind {
           hadOneofValue = true
-          if case .filtered(let m) = current {v = m}
+          if case .filtered(let m) = current {v = m; self.kind = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

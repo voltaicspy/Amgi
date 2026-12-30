@@ -33,6 +33,14 @@ struct BrowseSelectionState: Equatable, Sendable {
         }
     }
 
+    mutating func toggleSelectAll(_ ids: [NoteID]) {
+        selectedNoteIDs = containsAll(ids) ? [] : Set(ids)
+    }
+
+    func containsAll(_ ids: [NoteID]) -> Bool {
+        !ids.isEmpty && selectedNoteIDs.count == ids.count && selectedNoteIDs.isSuperset(of: ids)
+    }
+
     func contains(_ id: NoteID) -> Bool {
         selectedNoteIDs.contains(id)
     }

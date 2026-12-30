@@ -625,7 +625,7 @@ nonisolated extension Anki_CardRendering_AVTag: SwiftProtobuf.Message, SwiftProt
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .tts(let m) = current {v = m}
+          if case .tts(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -1164,7 +1164,7 @@ nonisolated extension Anki_CardRendering_RenderedTemplateNode: SwiftProtobuf.Mes
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .replacement(let m) = current {v = m}
+          if case .replacement(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
